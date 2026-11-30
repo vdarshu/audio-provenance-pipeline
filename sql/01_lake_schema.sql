@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS fact_screening (
     hash_votes      INT,
     n_query_hashes  INT,
     match_offset_s  REAL,
+    match_variant   TEXT,                   -- correction that produced the match: base / pitch+1 / tempo1.05 ...
     embed_track_id  BIGINT,
     embed_similarity REAL,
     decision        TEXT NOT NULL,          -- CLEAR / REVIEW / FLAGGED / REJECTED_QC

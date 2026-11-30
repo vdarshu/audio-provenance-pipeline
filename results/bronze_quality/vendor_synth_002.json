@@ -1,0 +1,19 @@
+{
+  "batch_id": "vendor_synth_002",
+  "files": 356,
+  "valid": 348,
+  "valid_ratio": 0.9775,
+  "failure_reasons": {
+    "truncated": 3,
+    "silent": 3,
+    "too_short": 2,
+    "duplicate_in_batch": 2
+  },
+  "total_duration_h": 1.09,
+  "sample_rates": {
+    "22050": 324,
+    "8000": 19,
+    "16000": 9,
+    "44100": 4
+  }
+}

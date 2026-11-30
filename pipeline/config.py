@@ -53,6 +53,15 @@ MATCH_MIN_RATIO = float(os.getenv("MATCH_MIN_RATIO", 0.02))    # ...as a share o
 MATCH_REVIEW_VOTES = int(os.getenv("MATCH_REVIEW_VOTES", 10))  # grey zone -> manual review
 EMBED_TOP_K = 5
 
+# Variant search for altered copies (second pass, only when the normal lookup
+# finds nothing). Both alterations move spectrogram peaks in a predictable way,
+# so the clip's peaks can be scaled back and re-hashed without decoding again:
+#   pitch shift of s semitones -> frequencies x 2^(s/12), timing unchanged
+#   tempo change by rate r     -> times / r, frequencies unchanged
+# The tempo grid needs to land within ~1% of the real change to recover most hits.
+PITCH_SHIFTS = (-2, -1, 1, 2)
+TEMPO_RATES = (0.90, 0.93, 0.95, 0.97, 1.03, 1.05, 1.07, 1.10)
+
 # Data quality rules for Bronze validation.
 QC_MIN_DURATION_S = 2.0
 QC_MAX_DURATION_S = 900.0

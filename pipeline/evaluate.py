@@ -92,6 +92,8 @@ def evaluate(batch_id):
             "p50": round(float(total_ms.quantile(0.5)), 1),
             "p95": round(float(total_ms.quantile(0.95)), 1),
             "max": round(float(total_ms.max()), 1),
+            "extract_p95": round(float(scored["extract_ms"].quantile(0.95)), 1),
+            "match_p95": round(float(scored["match_ms"].quantile(0.95)), 1),
         },
     }
     out = config.GOLD_DIR / "reports" / f"{batch_id}_evaluation.json"

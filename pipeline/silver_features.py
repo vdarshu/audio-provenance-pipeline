@@ -5,7 +5,10 @@ Reads the validated Bronze files for one batch, decodes and fingerprints each
 one in parallel across Spark executors, and writes two Parquet datasets:
 
     silver/features/batch_id=<id>/   one row per file: duration, 72-d embedding, timing
-    silver/landmarks/batch_id=<id>/  one row per landmark hash: (file_id, hash, t_offset)
+    silver/landmarks/batch_id=<id>/  one row per landmark hash: (file_id, hash, t_offset,
+                                     variant); variant is "base" for the plain
+                                     fingerprint, or a pitch/tempo correction such
+                                     as "pitch+1" / "tempo1.05" (vendor files only)
 
 Decoding is the expensive part, so the work is distributed with mapPartitions
 and each partition imports librosa once. Spark runs in local[*] mode by
@@ -39,6 +42,7 @@ LANDMARK_SCHEMA = T.StructType([
     T.StructField("file_id", T.StringType(), False),
     T.StructField("hash", T.LongType(), False),
     T.StructField("t_offset", T.IntegerType(), False),
+    T.StructField("variant", T.StringType(), False),
 ])
 
 
@@ -53,26 +57,42 @@ def spark_session(app_name="silver_features"):
     )
 
 
-def _fingerprint_partition(rows):
-    # imported here so the import happens on the executor, not the driver
-    from pipeline.fingerprint import fingerprint_file
+def _make_partition_fn(with_variants):
+    def _fingerprint_partition(rows):
+        # imported here so the import happens on the executor, not the driver
+        from pipeline.fingerprint import fingerprint_file, warm_up
 
-    for row in rows:
-        start = time.perf_counter()
-        try:
-            fp = fingerprint_file(row.bronze_path)
-            elapsed = (time.perf_counter() - start) * 1000
-            yield ("feature", Row(file_id=row.file_id, duration_s=fp["duration_s"],
-                                  embedding=fp["embedding"].tolist(),
-                                  n_hashes=int(len(fp["hashes"])),
-                                  extract_ms=elapsed, error=None))
-            for h, t in zip(fp["hashes"].tolist(), fp["offsets"].tolist()):
-                yield ("landmark", Row(file_id=row.file_id, hash=h, t_offset=t))
-        except Exception as exc:
-            # A file that passed QC but still fails here is recorded, not fatal.
-            yield ("feature", Row(file_id=row.file_id, duration_s=None, embedding=None,
-                                  n_hashes=0, extract_ms=None,
-                                  error=f"{type(exc).__name__}: {exc}"[:300]))
+        rows = list(rows)
+        if not rows:
+            return
+        # one-off numba compile per worker, reported separately from per-file time
+        yield ("warmup", warm_up())
+
+        for row in rows:
+            yield from _fingerprint_one(row, with_variants, fingerprint_file)
+    return _fingerprint_partition
+
+
+def _fingerprint_one(row, with_variants, fingerprint_file):
+    """Yield one feature row and all landmark rows for a single file."""
+    start = time.perf_counter()
+    try:
+        fp = fingerprint_file(row.bronze_path, with_variants)
+        elapsed = (time.perf_counter() - start) * 1000
+        yield ("feature", Row(file_id=row.file_id, duration_s=fp["duration_s"],
+                              embedding=fp["embedding"].tolist(),
+                              n_hashes=int(len(fp["hashes"])),
+                              extract_ms=elapsed, error=None))
+        for h, t in zip(fp["hashes"].tolist(), fp["offsets"].tolist()):
+            yield ("landmark", Row(file_id=row.file_id, hash=h, t_offset=t, variant="base"))
+        for label, (hs, ts) in fp["variants"].items():
+            for h, t in zip(hs.tolist(), ts.tolist()):
+                yield ("landmark", Row(file_id=row.file_id, hash=h, t_offset=t, variant=label))
+    except Exception as exc:
+        # A file that passed QC but still fails here is recorded, not fatal.
+        yield ("feature", Row(file_id=row.file_id, duration_s=None, embedding=None,
+                              n_hashes=0, extract_ms=None,
+                              error=f"{type(exc).__name__}: {exc}"[:300]))
 
 
 def build_silver(batch_id):
@@ -85,7 +105,9 @@ def build_silver(batch_id):
         # Only two columns are needed here. Reading them with pandas avoids Spark 3.5
         # rejecting the nanosecond timestamps pandas writes elsewhere in the table.
         quality = pd.read_parquet(quality_path(batch_id),
-                                  columns=["file_id", "bronze_path", "qc_status"])
+                                  columns=["file_id", "bronze_path", "qc_status", "role"])
+        # pitch/tempo search variants are only useful on the incoming side of a match
+        with_variants = quality["role"].iloc[0] == "vendor"
         quality = quality[quality["qc_status"] == "pass"]
         valid = spark.createDataFrame(
             list(quality[["file_id", "bronze_path"]].itertuples(index=False, name=None)),
@@ -95,7 +117,7 @@ def build_silver(batch_id):
 
         # ~4 files per task keeps executors busy without huge per-task overhead
         n_parts = max(1, min(n_valid // 4, 400))
-        tagged = valid.repartition(n_parts).rdd.mapPartitions(_fingerprint_partition)
+        tagged = valid.repartition(n_parts).rdd.mapPartitions(_make_partition_fn(with_variants))
         tagged.cache()
 
         features = spark.createDataFrame(
@@ -105,6 +127,8 @@ def build_silver(batch_id):
 
         features.write.mode("overwrite").parquet(str(feat_out))
         landmarks.write.mode("overwrite").parquet(str(lm_out))
+
+        warmups = tagged.filter(lambda kv: kv[0] == "warmup").map(lambda kv: kv[1]).collect()
 
         stats = features.agg(
             F.count("*").alias("files"),
@@ -116,6 +140,8 @@ def build_silver(batch_id):
 
         run["rows_in"], run["rows_out"] = n_valid, stats["files"] - stats["errors"]
         run["details"] = {k: (float(v) if v is not None else None) for k, v in stats.items()}
+        run["details"]["variant_search"] = bool(with_variants)
+        run["details"]["cold_start_ms_max"] = round(max(warmups), 1) if warmups else None
 
     print(f"silver for {batch_id}: {stats}")
     spark.stop()

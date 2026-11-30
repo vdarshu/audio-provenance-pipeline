@@ -51,6 +51,8 @@ def load_reference(batch_id):
         lm_dir = config.SILVER_DIR / "landmarks" / f"batch_id={batch_id}"
         for part in sorted(lm_dir.glob("*.parquet")):
             lm = pd.read_parquet(part)
+            if "variant" in lm.columns:   # the library only needs the plain fingerprint
+                lm = lm[lm["variant"] == "base"]
             lm = lm[lm["file_id"].isin(track_ids)]
             lm["track_id"] = lm["file_id"].map(track_ids)
             db.copy_rows(cur, "ref_landmark", ["hash", "track_id", "t_offset"],

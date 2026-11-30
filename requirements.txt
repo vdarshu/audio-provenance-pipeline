@@ -9,3 +9,4 @@ pyspark==3.5.3
 psycopg2-binary>=2.9
 boto3>=1.34
 remotezip>=0.12
+pytest>=8

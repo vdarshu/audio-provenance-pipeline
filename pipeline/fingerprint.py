@@ -95,7 +95,40 @@ def landmark_hashes(peaks):
     Pair every anchor peak with the next few peaks inside a short target zone.
     Hash layout (28 bits, fits a Postgres INT):  f1 (11 bits) | f2 (11 bits) | dt (6 bits).
     Returns two int arrays: hashes and the anchor frame for each hash.
+
+    Same result as walking the peaks with a nested loop (take the next
+    FP_FAN_OUT peaks after each anchor that are 1..FP_MAX_DT frames later),
+    but done with array shifts so it stays fast when many variants are hashed.
     """
+    n = len(peaks)
+    if n < 2:
+        return np.empty(0, dtype=np.int64), np.empty(0, dtype=np.int32)
+    t, f = peaks[:, 0].astype(np.int64), peaks[:, 1].astype(np.int64)
+
+    # Peaks in the same frame (dt == 0) are skipped, so look far enough ahead
+    # to get past the longest run of same-frame peaks and still find FAN_OUT targets.
+    _, run_lengths = np.unique(t, return_counts=True)
+    lookahead = config.FP_FAN_OUT + int(run_lengths.max())
+
+    anchors, targets = [], []
+    taken = np.zeros(n, dtype=np.int64)       # targets used so far per anchor
+    for k in range(1, min(lookahead, n - 1) + 1):
+        i = np.arange(n - k)
+        dt = t[i + k] - t[i]
+        ok = (dt > 0) & (dt <= config.FP_MAX_DT) & (taken[i] < config.FP_FAN_OUT)
+        taken[i[ok]] += 1
+        anchors.append(i[ok])
+        targets.append(i[ok] + k)
+    a = np.concatenate(anchors)
+    b = np.concatenate(targets)
+    order = np.lexsort((b, a))                 # anchor order, then target order
+    a, b = a[order], b[order]
+    hashes = (f[a] << 17) | (f[b] << 6) | ((t[b] - t[a]) & 0x3F)
+    return hashes.astype(np.int64), t[a].astype(np.int32)
+
+
+def _landmark_hashes_loop(peaks):
+    """Original nested-loop version, kept for the equivalence test."""
     hashes, offsets = [], []
     n = len(peaks)
     for i in range(n):
@@ -116,17 +149,73 @@ def landmark_hashes(peaks):
     return np.asarray(hashes, dtype=np.int64), np.asarray(offsets, dtype=np.int32)
 
 
-def fingerprint_file(path):
-    """Everything the Silver layer stores for one file."""
+def unshift_peaks(peaks, semitones):
+    """
+    Undo a pitch shift of `semitones` on a set of peaks: frequency bins are
+    divided by 2^(semitones/12) and rounded to the nearest bin. Timing is left
+    alone, because pitch-shifting tools keep the duration the same.
+    """
+    out = peaks.copy()
+    factor = 2.0 ** (-semitones / 12.0)
+    max_bin = config.FP_N_FFT // 2
+    out[:, 1] = np.clip(np.rint(out[:, 1] * factor), 0, max_bin).astype(np.int32)
+    return out
+
+
+def unstretch_peaks(peaks, rate):
+    """
+    Undo a tempo change: a clip played `rate` times faster has every peak at
+    frame t_original / rate, so frames are multiplied back by `rate`. Peaks are
+    re-sorted because landmark pairing walks them in time order.
+    """
+    out = peaks.copy()
+    out[:, 0] = np.rint(out[:, 0] * rate).astype(np.int32)
+    return out[np.lexsort((out[:, 1], out[:, 0]))]
+
+
+def search_variants():
+    """Labels and peak transforms for the second-pass search, from config."""
+    variants = [(f"pitch{s:+d}", lambda p, s=s: unshift_peaks(p, s)) for s in config.PITCH_SHIFTS]
+    variants += [(f"tempo{r:.2f}", lambda p, r=r: unstretch_peaks(p, r)) for r in config.TEMPO_RATES]
+    return variants
+
+
+def fingerprint_file(path, with_variants=False):
+    """
+    Everything the Silver layer stores for one file. For incoming (vendor)
+    files, `with_variants` adds a hash set per pitch/tempo correction, keyed by
+    label ("pitch+1", "tempo1.05", ...). Reference files only need the plain set.
+    """
     y = load_audio(path)
     peaks = find_peaks(y)
     hashes, offsets = landmark_hashes(peaks)
+    variants = {}
+    if with_variants and len(peaks):
+        for label, transform in search_variants():
+            variants[label] = landmark_hashes(transform(peaks))
     return {
         "duration_s": float(len(y) / config.FP_SAMPLE_RATE),
         "embedding": embedding(y),
         "hashes": hashes,
         "offsets": offsets,
+        "variants": variants,
     }
+
+
+def warm_up():
+    """
+    The first call to librosa's feature functions compiles numba code, which
+    costs around a second per process. Running that on a short dummy signal
+    before timing starts means extract_ms measures steady-state work only.
+    Returns how long the warm-up took so it can still be reported.
+    """
+    import time
+    start = time.perf_counter()
+    rng = np.random.default_rng(0)
+    y = (0.1 * rng.standard_normal(config.FP_SAMPLE_RATE * 3)).astype(np.float32)
+    landmark_hashes(find_peaks(y))
+    embedding(y)
+    return (time.perf_counter() - start) * 1000
 
 
 def frames_to_seconds(frames):

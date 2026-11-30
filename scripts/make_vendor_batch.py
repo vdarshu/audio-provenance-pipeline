@@ -5,7 +5,7 @@ The public datasets contain no labelled plagiarism, so we create it:
 
   positives  reference-library tracks that have been altered the way copied
              audio usually is (re-encoded, resampled, trimmed, noise, gain,
-             pitch shift) - the pipeline should FLAG these
+             pitch shift, tempo change) - the pipeline should FLAG these
   negatives  held-out tracks that are NOT in the reference library, lightly
              re-encoded so file format can't give the answer away - should be CLEAR
   defects    a few corrupt / silent files and an in-batch duplicate, to exercise
@@ -41,16 +41,19 @@ from pipeline import config  # noqa: E402
 
 SR = 22050
 # (name, weight). Weights roughly reflect how often each kind of alteration shows
-# up in practice; pitch shift is deliberately included as a known-hard case.
+# up in practice. The last three are the hard cases: pitch shifts in both
+# directions, and a tempo change, which moves peaks in time rather than frequency.
 TRANSFORMS = [
     ("exact_copy", 0.05),
-    ("reencode_mp3_64k", 0.20),
-    ("resample_8k", 0.15),
-    ("trim_10s", 0.20),
-    ("gain_minus_6db", 0.10),
-    ("noise_snr_20db", 0.10),
-    ("noise_snr_10db", 0.10),
-    ("pitch_shift_1_semitone", 0.10),
+    ("reencode_mp3_64k", 0.18),
+    ("resample_8k", 0.13),
+    ("trim_10s", 0.18),
+    ("gain_minus_6db", 0.08),
+    ("noise_snr_20db", 0.08),
+    ("noise_snr_10db", 0.08),
+    ("pitch_shift_1_semitone", 0.08),
+    ("pitch_shift_minus_2_semitones", 0.07),
+    ("tempo_plus_5pct", 0.07),
 ]
 
 
@@ -94,6 +97,10 @@ def apply_transform(name, src, dest_stem, rng):
         to_mp3(add_noise(y, 10, rng), sr, dest)
     elif name == "pitch_shift_1_semitone":
         to_mp3(librosa.effects.pitch_shift(y, sr=sr, n_steps=1), sr, dest)
+    elif name == "pitch_shift_minus_2_semitones":
+        to_mp3(librosa.effects.pitch_shift(y, sr=sr, n_steps=-2), sr, dest)
+    elif name == "tempo_plus_5pct":
+        to_mp3(librosa.effects.time_stretch(y, rate=1.05), sr, dest)
     else:
         raise ValueError(name)
     return dest
@@ -129,7 +136,19 @@ def main():
     ref = reference_pool().sample(n=args.positives, random_state=args.seed)
     holdout_files = sorted(p for p in config.HOLDOUT_DIR.rglob("*")
                            if p.suffix.lower() in config.AUDIO_EXTENSIONS)
-    negatives = random.sample(holdout_files, min(args.negatives, len(holdout_files)))
+    # Prefer held-out files that no earlier synthetic batch has used, so each
+    # batch tests on audio the pipeline hasn't seen in a previous delivery.
+    used = set()
+    for gt_file in config.GROUND_TRUTH_DIR.glob("*.csv"):
+        if gt_file.stem != args.batch_id:
+            used.update(pd.read_csv(gt_file).get("source_file", pd.Series(dtype=str)).dropna())
+    fresh = [p for p in holdout_files if str(p) not in used]
+    reused = [p for p in holdout_files if str(p) in used]
+    random.shuffle(fresh)
+    random.shuffle(reused)
+    negatives = (fresh + reused)[: args.negatives]
+    print(f"negatives: {min(len(fresh), args.negatives)} fresh, "
+          f"{max(0, len(negatives) - len(fresh))} reused from earlier batches")
 
     names, weights = zip(*TRANSFORMS)
     truth, n = [], 0
@@ -157,12 +176,17 @@ def main():
             if tname == "trim_10s" and len(y) > 10 * sr:
                 start = int(rng.integers(0, len(y) - 10 * sr))
                 y = y[start:start + 10 * sr]
+            # small loudness change, as a vendor's normalisation would make; it also
+            # means a held-out file reused in a later batch is never byte-identical
+            # to its earlier copy (that would be caught as a duplicate delivery)
+            y = y * 10 ** (rng.uniform(-1.5, 1.5) / 20)
             to_mp3(y, sr, dest)
         except Exception as exc:
             print(f"skip {src}: {exc}")
             continue
         truth.append({"rel_path": dest.name, "label": "negative", "transform": tname,
-                      "source_batch": None, "source_rel_path": None})
+                      "source_batch": None, "source_rel_path": None,
+                      "source_file": str(src)})
 
     # a handful of broken deliveries, which should end up as REJECTED_QC
     some_mp3 = [t for t in truth if t["rel_path"].endswith(".mp3")]

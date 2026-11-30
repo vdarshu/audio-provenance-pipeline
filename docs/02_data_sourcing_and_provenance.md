@@ -61,8 +61,8 @@ Neither dataset contains labelled plagiarism, so evaluation batches are generate
 
 1. `scripts/prepare_landing.py` holds out 5% of each dataset, chosen by a hash of the file path so the split is the same on every machine. Held-out files never enter the reference library.
 2. `scripts/make_vendor_batch.py` builds a delivery from:
-   - **positives**: reference tracks altered by one of: exact copy, MP3 64 kbps re-encode, resample to 8 kHz, random 10 s excerpt, -6 dB gain, white noise at 20 dB or 10 dB SNR, +1 semitone pitch shift
-   - **negatives**: held-out tracks, re-encoded or trimmed so the file format doesn't give the answer away
+   - **positives**: reference tracks altered by one of: exact copy, MP3 64 kbps re-encode, resample to 8 kHz, random 10 s excerpt, -6 dB gain, white noise at 20 dB or 10 dB SNR, +1 or -2 semitone pitch shift, 5% tempo increase
+   - **negatives**: held-out tracks, re-encoded or trimmed, with a small random gain (±1.5 dB) so the file format doesn't give the answer away. Held-out files not used by an earlier batch are picked first. The gain also means a reused file is never byte-identical to its earlier copy, which would otherwise be caught as a duplicate delivery
    - **defects**: truncated files, silent files and an in-batch duplicate, to test the quality checks
 3. File names are neutral (`clip_00042_3fa1c2.mp3`) and all tags are stripped. The answer key is written to `data/ground_truth/<batch_id>.csv`, outside the landing zone, because a real vendor would not send one.
 

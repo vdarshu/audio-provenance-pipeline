@@ -1,0 +1,198 @@
+rel_path,decision,hash_votes,match_offset_s,match_variant,title,artist,licence,reference_source
+clip_00112_7d6076.mp3,FLAGGED,1788,0.0,base,Teo,Derek Baron,Attribution-NonCommercial,ref_fma_small
+clip_00065_799936.mp3,FLAGGED,1782,0.0,base,I,Nocturnal Mayhem,Attribution,ref_fma_small
+clip_00114_4e24b9.mp3,FLAGGED,1782,0.0,base,Last Night,Amy Sayer,Attribution-Noncommercial 2.5 Switzerland,ref_fma_small
+clip_00119_d7d67f.mp3,FLAGGED,1782,0.0,base,Through the gravitational field,TRG Banks,CC0 1.0 Universal,ref_fma_small
+clip_00200_b247d3.mp3,FLAGGED,1755,0.0,base,Not Much,Podington Bear,Attribution-NonCommercial 3.0 International,ref_fma_small
+clip_00145_01663a.mp3,FLAGGED,1746,0.0,base,Snake Charm,Moon Veil,Creative Commons Attribution,ref_fma_small
+clip_00189_c47f76.wav,FLAGGED,1723,0.0,base,Toccata and Fugue (Johann Sebastian Bach),Jaan Patterson,Public Domain Mark 1.0,ref_fma_small
+clip_00071_ebf79a.mp3,FLAGGED,1723,0.0,base,wuzzah monster,Boonesboro,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00048_fe87d4.mp3,FLAGGED,1720,0.0,base,3rd Chair,Blue Dot Sessions,Attribution-NonCommercial,ref_fma_small
+clip_00116_480005.mp3,FLAGGED,1708,0.0,base,She,Gardenella,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00102_e7f2a8.wav,FLAGGED,1674,0.0,base,Underwater,Koona,Attribution-NonCommercial-ShareAlike 3.0 International,ref_fma_small
+clip_00153_673912.mp3,FLAGGED,1647,0.0,base,Lily Of The Valley,Allysen Callery,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00142_1e152f.wav,FLAGGED,1644,0.0,base,Troubles I've seen,Malaventura,Public Domain Mark 1.0,ref_fma_small
+clip_00018_fabcf3.mp3,FLAGGED,1620,0.0,base,Daphna/Tobah Interview,Avery Trufelman,Attribution-NonCommercial-ShareAlike 3.0 International,ref_fma_small
+clip_00068_609b5f.wav,FLAGGED,1587,0.0,base,2902-9006-0005,speaker 2902,CC BY 4.0,ref_librispeech_dev_clean
+clip_00155_b1b5ae.mp3,FLAGGED,1510,0.0,base,The Meaning of Christmas,Ergo Phizmiz,Attribution-NonCommercial-ShareAlike 3.0 International,ref_fma_small
+clip_00006_99fbcb.mp3,FLAGGED,1501,0.0,base,Hellidays (b/w Christmas in Hollis),The Impossebulls,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00037_50a313.mp3,FLAGGED,1447,0.0,base,Acid,Remain,Attribution,ref_fma_small
+clip_00069_6bd94f.mp3,FLAGGED,1413,0.0,base,Jonah's Message for New York,Doctor Turtle,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00182_1313ac.mp3,FLAGGED,1332,0.0,base,Phantasmagoric Sheeps Of The World,Julia K. Mars,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00099_7092aa.wav,FLAGGED,1031,0.0,base,6319-275224-0008,speaker 6319,CC BY 4.0,ref_librispeech_dev_clean
+clip_00115_fbc537.mp3,FLAGGED,996,0.0,base,Third Breach,Pandacetamol,Attribution-ShareAlike 3.0 International,ref_fma_small
+clip_00175_4e9110.wav,FLAGGED,905,0.0,base,1673-143396-0006,speaker 1673,CC BY 4.0,ref_librispeech_dev_clean
+clip_00063_b17f08.mp3,FLAGGED,875,0.0,base,2428-83705-0002,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00192_17c505.mp3,FLAGGED,843,0.0,base,rock around the click,File Under Toner,Public Domain,ref_fma_small
+clip_00066_e9e8be.mp3,FLAGGED,831,0.0,base,422-122949-0018,speaker 422,CC BY 4.0,ref_librispeech_dev_clean
+clip_00167_83641d.mp3,FLAGGED,811,0.0,base,3000-15664-0019,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00191_698cb0.mp3,FLAGGED,781,0.0,base,8297-275156-0005,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00052_b2d2d4.mp3,FLAGGED,747,0.0,base,3000-15664-0021,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00168_bde4e3.mp3,FLAGGED,740,0.0,base,5536-43363-0009,speaker 5536,CC BY 4.0,ref_librispeech_dev_clean
+clip_00008_075829.wav,FLAGGED,720,0.0,base,422-122949-0012,speaker 422,CC BY 4.0,ref_librispeech_dev_clean
+clip_00107_74fb50.wav,FLAGGED,712,0.0,base,2803-154328-0003,speaker 2803,CC BY 4.0,ref_librispeech_dev_clean
+clip_00141_210d27.wav,FLAGGED,700,0.0,base,6313-76958-0021,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00074_f0ffae.flac,FLAGGED,700,0.0,base,8842-304647-0010,speaker 8842,CC BY 4.0,ref_librispeech_dev_clean
+clip_00134_94a9b1.mp3,FLAGGED,697,0.0,base,2803-161169-0007,speaker 2803,CC BY 4.0,ref_librispeech_dev_clean
+clip_00140_9874a2.mp3,FLAGGED,679,0.0,base,6345-64257-0009,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00124_3332d5.wav,FLAGGED,670,0.0,base,2078-142845-0032,speaker 2078,CC BY 4.0,ref_librispeech_dev_clean
+clip_00137_55ba39.flac,FLAGGED,647,0.0,base,1993-147966-0000,speaker 1993,CC BY 4.0,ref_librispeech_dev_clean
+clip_00041_8c9a82.wav,FLAGGED,641,0.0,base,7850-111771-0007,speaker 7850,CC BY 4.0,ref_librispeech_dev_clean
+clip_00084_1ffc29.mp3,FLAGGED,628,0.0,base,5536-43359-0003,speaker 5536,CC BY 4.0,ref_librispeech_dev_clean
+clip_00127_7fdcbd.mp3,FLAGGED,579,0.0,base,2902-9006-0016,speaker 2902,CC BY 4.0,ref_librispeech_dev_clean
+clip_00164_53d1fd.mp3,FLAGGED,561,0.0,base,3000-15664-0032,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00104_ad02dd.mp3,FLAGGED,545,0.0,base,8842-302196-0001,speaker 8842,CC BY 4.0,ref_librispeech_dev_clean
+clip_00154_cbf772.mp3,FLAGGED,540,0.0,base,2412-153954-0001,speaker 2412,CC BY 4.0,ref_librispeech_dev_clean
+clip_00033_3808b7.mp3,FLAGGED,525,0.0,base,3000-15664-0037,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00050_d53f9f.mp3,FLAGGED,523,0.0,base,6345-64257-0006,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00034_81cdc6.mp3,FLAGGED,522,0.0,base,6313-66129-0017,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00178_78f43b.wav,FLAGGED,480,0.0,base,6295-244435-0017,speaker 6295,CC BY 4.0,ref_librispeech_dev_clean
+clip_00110_3dc389.mp3,FLAGGED,473,17.09,base,Shimdiggy / Batuta,Romashka,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00076_413bc5.mp3,FLAGGED,464,0.0,base,6295-244435-0038,speaker 6295,CC BY 4.0,ref_librispeech_dev_clean
+clip_00077_c6da53.mp3,FLAGGED,463,0.0,base,5338-284437-0001,speaker 5338,CC BY 4.0,ref_librispeech_dev_clean
+clip_00081_e373eb.mp3,FLAGGED,459,0.0,base,6241-61943-0008,speaker 6241,CC BY 4.0,ref_librispeech_dev_clean
+clip_00022_284158.flac,FLAGGED,457,0.0,base,7850-73752-0001,speaker 7850,CC BY 4.0,ref_librispeech_dev_clean
+clip_00186_0369c8.mp3,FLAGGED,453,0.0,base,8297-275155-0005,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00125_d1dc4a.mp3,FLAGGED,430,0.0,base,3081-166546-0016,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00028_5e84af.mp3,FLAGGED,427,0.0,base,2428-83705-0033,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00015_2138dd.mp3,FLAGGED,425,0.0,base,5895-34629-0006,speaker 5895,CC BY 4.0,ref_librispeech_dev_clean
+clip_00009_7c49f1.mp3,FLAGGED,424,0.0,base,6313-66125-0016,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00011_66c837.mp3,FLAGGED,423,0.0,base,8297-275154-0019,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00070_03dce3.mp3,FLAGGED,404,0.0,base,2902-9008-0012,speaker 2902,CC BY 4.0,ref_librispeech_dev_clean
+clip_00120_e6f79b.mp3,FLAGGED,402,0.0,base,3081-166546-0062,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00029_0d5c40.mp3,FLAGGED,399,0.0,base,3170-137482-0024,speaker 3170,CC BY 4.0,ref_librispeech_dev_clean
+clip_00023_a66e9f.flac,FLAGGED,398,0.0,base,2428-83705-0004,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00117_ab2f25.wav,FLAGGED,395,0.0,base,7976-110124-0001,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00173_ab0eeb.mp3,FLAGGED,392,0.0,base,84-121123-0008,speaker 84,CC BY 4.0,ref_librispeech_dev_clean
+clip_00075_0d0843.wav,FLAGGED,390,0.0,base,3081-166546-0012,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00129_edab46.mp3,FLAGGED,390,0.0,base,2277-149874-0020,speaker 2277,CC BY 4.0,ref_librispeech_dev_clean
+clip_00163_394902.mp3,FLAGGED,386,0.0,base,84-121550-0020,speaker 84,CC BY 4.0,ref_librispeech_dev_clean
+clip_00169_ef9f0f.mp3,FLAGGED,383,0.0,base,2428-83699-0006,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00092_9819c5.wav,FLAGGED,381,0.0,base,777-126732-0011,speaker 777,CC BY 4.0,ref_librispeech_dev_clean
+clip_00193_8f015f.mp3,FLAGGED,381,0.0,base,174-84280-0006,speaker 174,CC BY 4.0,ref_librispeech_dev_clean
+clip_00049_480b03.mp3,FLAGGED,377,0.0,base,8297-275154-0027,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00073_6cf405.wav,FLAGGED,375,0.0,base,6313-76958-0022,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00194_0807ab.mp3,FLAGGED,364,0.0,base,5338-24615-0007,speaker 5338,CC BY 4.0,ref_librispeech_dev_clean
+clip_00146_87a426.mp3,FLAGGED,351,0.0,base,6313-66125-0015,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00133_379818.mp3,FLAGGED,348,0.0,base,5694-64025-0011,speaker 5694,CC BY 4.0,ref_librispeech_dev_clean
+clip_00019_9f33c3.mp3,FLAGGED,345,0.0,base,7976-110523-0004,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00007_b650eb.flac,FLAGGED,339,0.0,base,6345-64257-0007,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00025_925c15.mp3,FLAGGED,338,0.0,base,652-130737-0003,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00162_cdade9.mp3,FLAGGED,332,0.0,base,3000-15664-0029,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00083_6aa357.wav,FLAGGED,331,0.0,base,6241-61946-0001,speaker 6241,CC BY 4.0,ref_librispeech_dev_clean
+clip_00057_2490d5.mp3,FLAGGED,330,0.0,base,2078-142845-0034,speaker 2078,CC BY 4.0,ref_librispeech_dev_clean
+clip_00128_ed0a86.mp3,FLAGGED,328,17.09,base,Wrecking Ball Surprise,Bloodgod,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00078_e289dd.mp3,FLAGGED,321,0.0,base,7976-105575-0004,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00180_c6c96b.mp3,FLAGGED,317,0.0,base,1272-141231-0015,speaker 1272,CC BY 4.0,ref_librispeech_dev_clean
+clip_00091_d5eef5.mp3,FLAGGED,312,0.0,base,2277-149896-0007,speaker 2277,CC BY 4.0,ref_librispeech_dev_clean
+clip_00021_9085c3.mp3,FLAGGED,312,0.0,base,2412-153954-0005,speaker 2412,CC BY 4.0,ref_librispeech_dev_clean
+clip_00086_fa680e.mp3,FLAGGED,305,0.0,base,6313-66129-0008,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00042_bced82.mp3,FLAGGED,304,0.0,base,6241-66616-0022,speaker 6241,CC BY 4.0,ref_librispeech_dev_clean
+clip_00093_1c856f.mp3,FLAGGED,300,0.0,base,2428-83705-0043,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00148_856557.mp3,FLAGGED,293,0.0,pitch+1,Beam Chaser,Phemale,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00060_7b7fef.mp3,FLAGGED,286,0.0,base,777-126732-0058,speaker 777,CC BY 4.0,ref_librispeech_dev_clean
+clip_00064_f7116f.mp3,FLAGGED,280,0.0,base,3576-138058-0027,speaker 3576,CC BY 4.0,ref_librispeech_dev_clean
+clip_00090_ba3189.mp3,FLAGGED,279,0.0,base,8842-302196-0008,speaker 8842,CC BY 4.0,ref_librispeech_dev_clean
+clip_00097_45b2a8.mp3,FLAGGED,277,0.0,base,6295-64301-0015,speaker 6295,CC BY 4.0,ref_librispeech_dev_clean
+clip_00001_2240cc.mp3,FLAGGED,276,0.0,base,1988-147956-0009,speaker 1988,CC BY 4.0,ref_librispeech_dev_clean
+clip_00184_b78fa5.flac,FLAGGED,276,0.0,base,7976-110124-0008,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00010_25de7b.mp3,FLAGGED,276,0.0,base,1462-170145-0001,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00027_600b98.flac,FLAGGED,275,0.0,base,1462-170142-0008,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00101_cd029b.mp3,FLAGGED,274,0.0,base,1272-141231-0003,speaker 1272,CC BY 4.0,ref_librispeech_dev_clean
+clip_00144_1326ca.mp3,FLAGGED,264,6.36,base,La Komida,Ventanas,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00138_785be0.mp3,FLAGGED,260,0.0,base,251-137823-0014,speaker 251,CC BY 4.0,ref_librispeech_dev_clean
+clip_00152_1ba1bb.mp3,FLAGGED,250,0.0,base,6319-64726-0013,speaker 6319,CC BY 4.0,ref_librispeech_dev_clean
+clip_00061_d1d930.mp3,FLAGGED,248,0.79,base,2078-142845-0028,speaker 2078,CC BY 4.0,ref_librispeech_dev_clean
+clip_00132_05617b.mp3,FLAGGED,240,0.0,tempo1.05,Kindsein (Reprise),Chris Herb,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00150_ea8089.mp3,FLAGGED,236,0.0,base,777-126732-0012,speaker 777,CC BY 4.0,ref_librispeech_dev_clean
+clip_00067_d0c4b3.mp3,FLAGGED,226,8.87,base,Kaos o MoMa,Salmo,Attribution,ref_fma_small
+clip_00004_7fd0ac.wav,FLAGGED,223,0.0,base,7976-105575-0023,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00126_85e3f3.flac,FLAGGED,223,0.0,base,2035-147961-0014,speaker 2035,CC BY 4.0,ref_librispeech_dev_clean
+clip_00187_3e9d3a.mp3,FLAGGED,219,0.0,pitch+1,Doulab Nahawand Murassaa,Zikrayat,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00130_841735.mp3,FLAGGED,215,0.0,base,652-130726-0007,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00151_ac4550.mp3,FLAGGED,212,0.0,tempo1.05,Evil Cannot Create,Caleb Lemond,Attribution,ref_fma_small
+clip_00174_f56a02.mp3,FLAGGED,211,0.0,pitch+1,Let's Go Dutch,Soft Serve,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00053_236c9a.mp3,FLAGGED,211,0.0,base,2035-147961-0036,speaker 2035,CC BY 4.0,ref_librispeech_dev_clean
+clip_00030_0bb233.mp3,FLAGGED,210,0.0,base,7976-110124-0004,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00014_8af143.mp3,FLAGGED,203,0.0,base,3081-166546-0058,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00183_845bae.mp3,FLAGGED,193,0.14,base,1993-147149-0021,speaker 1993,CC BY 4.0,ref_librispeech_dev_clean
+clip_00109_a3bb03.mp3,FLAGGED,193,0.0,tempo1.05,That Horse Ithica,Blue Dot Sessions,Attribution-NonCommercial,ref_fma_small
+clip_00039_7aada4.mp3,FLAGGED,186,0.0,pitch+1,999,manuelgordiani.it - fabrizioab,Attribution-Noncommercial-Share Alike 2.5 Italy,ref_fma_small
+clip_00035_a65ceb.mp3,FLAGGED,185,0.0,base,6319-275224-0000,speaker 6319,CC BY 4.0,ref_librispeech_dev_clean
+clip_00103_f52e3d.mp3,FLAGGED,180,0.0,base,2086-149220-0047,speaker 2086,CC BY 4.0,ref_librispeech_dev_clean
+clip_00179_645fcf.mp3,FLAGGED,180,0.0,base,6313-66129-0035,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00054_c9cbac.mp3,FLAGGED,180,0.0,base,8297-275154-0021,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00172_c543a4.mp3,FLAGGED,170,0.0,tempo1.05,Lightning Rods To Your Defense,Maxwell Powers,Attribution-NonCommercial-ShareAlike,ref_fma_small
+clip_00058_d23c44.mp3,FLAGGED,166,0.0,base,7976-110124-0021,speaker 7976,CC BY 4.0,ref_librispeech_dev_clean
+clip_00045_b52b2f.mp3,FLAGGED,165,0.0,base,3081-166546-0075,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00080_9db7f9.mp3,FLAGGED,162,0.0,base,6345-93302-0010,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00020_48ad4a.mp3,FLAGGED,161,0.0,base,5694-64025-0012,speaker 5694,CC BY 4.0,ref_librispeech_dev_clean
+clip_00181_a64169.mp3,FLAGGED,159,0.0,base,6313-66125-0000,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00165_f856e2.mp3,FLAGGED,158,0.0,base,652-130737-0005,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00135_98dfc3.mp3,FLAGGED,158,0.0,base,5895-34615-0009,speaker 5895,CC BY 4.0,ref_librispeech_dev_clean
+clip_00051_f2d670.mp3,FLAGGED,158,0.0,base,2428-83705-0007,speaker 2428,CC BY 4.0,ref_librispeech_dev_clean
+clip_00106_ddc9c9.mp3,FLAGGED,153,0.05,base,7850-73752-0006,speaker 7850,CC BY 4.0,ref_librispeech_dev_clean
+clip_00094_d1a322.mp3,FLAGGED,153,0.0,base,1993-147965-0004,speaker 1993,CC BY 4.0,ref_librispeech_dev_clean
+clip_00136_66deb5.mp3,FLAGGED,152,0.0,base,6345-93306-0004,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00143_0ff5a0.mp3,FLAGGED,152,0.0,base,6241-61943-0002,speaker 6241,CC BY 4.0,ref_librispeech_dev_clean
+clip_00085_7f08df.mp3,FLAGGED,151,0.0,base,2277-149897-0024,speaker 2277,CC BY 4.0,ref_librispeech_dev_clean
+clip_00003_cc0d7a.mp3,FLAGGED,151,0.0,base,8297-275155-0003,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00111_cdd62c.mp3,FLAGGED,150,0.0,base,2086-149220-0043,speaker 2086,CC BY 4.0,ref_librispeech_dev_clean
+clip_00087_ebd473.mp3,FLAGGED,148,0.0,pitch+1,Call To Action,Ill Papa Giraffe,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00108_c7d195.mp3,FLAGGED,146,0.0,pitch+1,2.12.05 elevator,BOPD,Creative Commons Attribution,ref_fma_small
+clip_00158_31f89e.mp3,FLAGGED,143,0.0,base,6313-76958-0001,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00013_120715.mp3,FLAGGED,143,0.0,base,84-121123-0014,speaker 84,CC BY 4.0,ref_librispeech_dev_clean
+clip_00197_c58f1f.mp3,FLAGGED,140,0.0,tempo1.05,BlackBox Red at Vondelbunker,BlackBox Red,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00196_9b4886.mp3,FLAGGED,140,0.0,base,2803-154320-0009,speaker 2803,CC BY 4.0,ref_librispeech_dev_clean
+clip_00012_ed9f3c.mp3,FLAGGED,140,2.6,base,3853-163249-0012,speaker 3853,CC BY 4.0,ref_librispeech_dev_clean
+clip_00190_426d11.mp3,FLAGGED,130,0.0,pitch+1,No Fun,Orca Team,Attribution-Noncommercial-Share Alike 3.0 United States,ref_fma_small
+clip_00062_51a00d.mp3,FLAGGED,128,0.0,pitch+1,El Danzon de Noventa Millas,Cuban Cowboys,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00147_fbe204.mp3,FLAGGED,128,9.06,base,Signals,Scott Holmes,Attribution,ref_fma_small
+clip_00139_4919a0.mp3,FLAGGED,119,0.0,base,2902-9008-0016,speaker 2902,CC BY 4.0,ref_librispeech_dev_clean
+clip_00105_08dbe9.mp3,FLAGGED,118,0.0,base,174-84280-0011,speaker 174,CC BY 4.0,ref_librispeech_dev_clean
+clip_00100_3c2d45.mp3,FLAGGED,110,0.0,base,777-126732-0043,speaker 777,CC BY 4.0,ref_librispeech_dev_clean
+clip_00198_9ead4b.mp3,FLAGGED,104,0.0,base,1462-170142-0003,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00031_a01227.wav,FLAGGED,103,0.0,base,6345-93306-0003,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00122_4fd14a.flac,FLAGGED,103,0.0,base,1462-170142-0024,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00157_cb9bc0.mp3,FLAGGED,99,0.0,base,1272-128104-0014,speaker 1272,CC BY 4.0,ref_librispeech_dev_clean
+clip_00188_829425.mp3,FLAGGED,95,0.0,base,174-50561-0002,speaker 174,CC BY 4.0,ref_librispeech_dev_clean
+clip_00176_b6ab3e.mp3,FLAGGED,85,0.0,pitch-2,Anxiety Ejection,Candlegravity,Attribution-NonCommercial-ShareAlike 3.0 International,ref_fma_small
+clip_00059_796458.mp3,FLAGGED,77,0.0,base,1919-142785-0058,speaker 1919,CC BY 4.0,ref_librispeech_dev_clean
+clip_00170_30339a.mp3,FLAGGED,74,0.0,pitch-2,1673-143396-0012,speaker 1673,CC BY 4.0,ref_librispeech_dev_clean
+clip_00038_db46b9.mp3,FLAGGED,69,0.0,base,3752-4943-0027,speaker 3752,CC BY 4.0,ref_librispeech_dev_clean
+clip_00121_6a08d0.mp3,FLAGGED,61,0.14,base,652-130726-0016,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00118_3ee6fa.mp3,FLAGGED,49,0.0,pitch+1,652-130726-0003,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00160_062ea1.mp3,FLAGGED,48,0.0,pitch+1,251-118436-0012,speaker 251,CC BY 4.0,ref_librispeech_dev_clean
+clip_00113_7fe8a5.mp3,FLAGGED,45,0.0,pitch-2,3853-163249-0014,speaker 3853,CC BY 4.0,ref_librispeech_dev_clean
+clip_00047_e9aba0.mp3,FLAGGED,45,0.0,pitch-2,3081-166546-0074,speaker 3081,CC BY 4.0,ref_librispeech_dev_clean
+clip_00016_c122d0.mp3,FLAGGED,43,0.0,pitch-2,3752-4944-0012,speaker 3752,CC BY 4.0,ref_librispeech_dev_clean
+clip_00131_7321e4.mp3,FLAGGED,42,0.0,pitch+1,5536-43363-0004,speaker 5536,CC BY 4.0,ref_librispeech_dev_clean
+clip_00043_07ee8c.mp3,FLAGGED,40,0.0,pitch-2,84-121550-0008,speaker 84,CC BY 4.0,ref_librispeech_dev_clean
+clip_00199_ddc037.mp3,FLAGGED,37,0.93,base,In Your Hollow,Allysen Callery,Attribution-Noncommercial-No Derivative Works 3.0 United States,ref_fma_small
+clip_00088_579784.mp3,FLAGGED,35,0.0,pitch-2,5338-24615-0010,speaker 5338,CC BY 4.0,ref_librispeech_dev_clean
+clip_00040_e443cf.mp3,FLAGGED,35,0.0,pitch-2,84-121550-0009,speaker 84,CC BY 4.0,ref_librispeech_dev_clean
+clip_00089_4fdd82.mp3,FLAGGED,33,0.0,pitch-2,251-137823-0018,speaker 251,CC BY 4.0,ref_librispeech_dev_clean
+clip_00032_d71c87.mp3,FLAGGED,32,0.0,tempo1.05,3000-15664-0011,speaker 3000,CC BY 4.0,ref_librispeech_dev_clean
+clip_00056_f11f25.mp3,FLAGGED,32,0.0,pitch-2,6295-64301-0022,speaker 6295,CC BY 4.0,ref_librispeech_dev_clean
+clip_00082_28b2d6.mp3,FLAGGED,32,0.0,pitch-2,777-126732-0042,speaker 777,CC BY 4.0,ref_librispeech_dev_clean
+clip_00079_9d7e87.mp3,FLAGGED,31,0.0,pitch-2,1988-24833-0011,speaker 1988,CC BY 4.0,ref_librispeech_dev_clean
+clip_00096_531ec8.mp3,FLAGGED,30,0.0,pitch+1,6313-66129-0003,speaker 6313,CC BY 4.0,ref_librispeech_dev_clean
+clip_00098_aaec2b.mp3,FLAGGED,25,0.0,tempo1.05,1462-170142-0039,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00005_970c64.mp3,FLAGGED,25,0.0,pitch-2,3752-4944-0015,speaker 3752,CC BY 4.0,ref_librispeech_dev_clean
+clip_00195_986dcc.mp3,FLAGGED,25,0.0,pitch+1,3170-137482-0032,speaker 3170,CC BY 4.0,ref_librispeech_dev_clean
+clip_00044_796179.mp3,FLAGGED,23,0.0,pitch-2,6241-61943-0013,speaker 6241,CC BY 4.0,ref_librispeech_dev_clean
+clip_00017_f2c5a7.mp3,FLAGGED,22,0.0,tempo1.05,1988-147956-0024,speaker 1988,CC BY 4.0,ref_librispeech_dev_clean
+clip_00159_186808.mp3,FLAGGED,20,0.0,pitch-2,8297-275154-0013,speaker 8297,CC BY 4.0,ref_librispeech_dev_clean
+clip_00026_6043b4.mp3,REVIEW,17,0.0,tempo1.05,3536-8226-0019,speaker 3536,CC BY 4.0,ref_librispeech_dev_clean
+clip_00161_dd895f.mp3,REVIEW,15,0.0,tempo1.03,7850-286674-0008,speaker 7850,CC BY 4.0,ref_librispeech_dev_clean
+clip_00166_e5f66e.mp3,REVIEW,15,0.0,pitch+1,1462-170138-0009,speaker 1462,CC BY 4.0,ref_librispeech_dev_clean
+clip_00095_6b7ae7.mp3,REVIEW,14,0.0,pitch+1,1272-141231-0000,speaker 1272,CC BY 4.0,ref_librispeech_dev_clean
+clip_00024_a601a5.mp3,REVIEW,14,0.0,pitch-2,5694-64038-0005,speaker 5694,CC BY 4.0,ref_librispeech_dev_clean
+clip_00177_e04541.mp3,REVIEW,13,0.0,pitch+1,5895-34622-0003,speaker 5895,CC BY 4.0,ref_librispeech_dev_clean
+clip_00036_df14e6.mp3,REVIEW,13,0.0,pitch-2,6345-64257-0019,speaker 6345,CC BY 4.0,ref_librispeech_dev_clean
+clip_00072_55dd84.mp3,REVIEW,12,0.0,pitch-2,2035-147961-0001,speaker 2035,CC BY 4.0,ref_librispeech_dev_clean
+clip_00322_08fe9f.mp3,REVIEW,12,6.13,pitch+1,3752-4944-0068,speaker 3752,CC BY 4.0,ref_librispeech_dev_clean
+clip_00307_4c2a83.mp3,REVIEW,10,2.6,tempo0.90,Parasite,Lamprey,Attribution,ref_fma_small
+clip_00123_c1dcf3.mp3,REVIEW,10,0.0,pitch+1,652-129742-0019,speaker 652,CC BY 4.0,ref_librispeech_dev_clean
+clip_00236_794b10.mp3,REVIEW,10,21.13,tempo1.03,Stucazz?!!,Il Sogno Del Marinaio,Creative Commons Attribution-NonCommercial-NoDerivatives 4.0,ref_fma_small
+clip_00203_56b7fe.mp3,REVIEW,10,-0.19,tempo0.90,2078-142845-0046,speaker 2078,CC BY 4.0,ref_librispeech_dev_clean

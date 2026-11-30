@@ -55,16 +55,36 @@ For an incoming clip, all of its hashes are looked up in `ref_landmark` and the 
 - `hash_votes`: the number of aligned hits
 - `match_offset_s`: where in the reference track the clip starts, which is useful evidence for legal
 
+**Pitch and tempo search (second pass).** Both common "disguise" edits move spectrogram peaks in a predictable way:
+
+| Edit | Effect on peaks | Correction (`pipeline/fingerprint.py`) |
+|---|---|---|
+| pitch shift by *s* semitones | every frequency x 2^(s/12), timing unchanged | `unshift_peaks`: divide frequency bins by 2^(s/12) |
+| tempo change by rate *r* | every time / *r*, frequencies unchanged | `unstretch_peaks`: multiply frame indices by *r* |
+
+For vendor files, Silver also stores one extra hash set per correction, made from the clip's own peaks with no second decode: pitch ±1 and ±2 semitones, plus tempo rates 0.90, 0.93, 0.95, 0.97, 1.03, 1.05, 1.07 and 1.10. The tempo grid is needed because the real rate is unknown, and the correction has to land within about 1% of it to recover most hits. Gold runs this search whenever the plain lookup is short of a FLAGGED result. It can't wait for a complete miss, because a 5% tempo change often still leaves a REVIEW-level plain match. A variant result is only accepted if it reaches the review band by itself and beats the plain result. The correction used is stored in `fact_screening.match_variant` (`base`, `pitch+1`, `tempo1.05`, ...), which also tells legal *how* the copy was disguised.
+
+`landmark_hashes` is vectorised with NumPy so hashing 13 variants per file costs a few milliseconds. A test checks it gives exactly the same hashes as the original loop, so reference libraries built earlier stay valid.
+
 FLAGGED needs votes >= `MATCH_MIN_VOTES` **and** votes / clip hashes >= `MATCH_MIN_RATIO`. REVIEW is the band below that. A byte-identical copy of an earlier file is always FLAGGED. The pgvector nearest neighbour is recorded alongside as a secondary "sounds similar" signal, but it does not decide, because two different songs in the same genre can have similar embeddings.
 
 The thresholds in `pipeline/config.py` are starting values. `pipeline/evaluate.py` prints an F1 sweep over vote thresholds for each benchmark batch, and the thresholds are re-tuned from that.
 
-## Known limitation
+## Latency measurement
 
-Landmark hashes rely on exact frequency positions, so **pitch-shifted** copies are not detected. Expect close to 0% recall for that alteration. It is kept in the benchmark on purpose and reported separately. Possible fixes for the final submission: pitch-invariant hashing (frequency ratios instead of absolute bins), or running the lookup on a few pitch-shifted versions of each incoming clip.
+The first call to librosa's feature functions in a worker process compiles numba code, which takes about 1 s. In the mid-submission this one-off cost landed on whichever file each worker processed first and showed up as multi-second outliers. Each Spark partition now runs a short warm-up before timing starts. `extract_ms` is steady-state work per file, and the cold-start cost is logged separately in `etl_run_log.details.cold_start_ms_max`. A long-running screening service would pay that cost once at start-up.
+
+## Known limitations
+
+- **Combined edits** (pitch shift *and* tempo change on the same clip) aren't searched; each variant corrects one edit. Searching combinations is a config change but multiplies lookups.
+- **Outside the search grid**: pitch shifts beyond ±2 semitones and tempo changes beyond ±10% aren't covered. Widening `PITCH_SHIFTS` / `TEMPO_RATES` is a config change, at the cost of more lookups for files that don't match plainly.
+- **Speech** has fewer strong spectral peaks than music, so corrected speech copies recover fewer hash hits and are more likely to land in REVIEW than FLAGGED.
+- **More variants mean more chances for a coincidental match.** Variant results must reach the review band on their own, which keeps chance hits out of FLAGGED, but a few unrelated clips may land in REVIEW.
+- **Scale.** The benchmark runs on a 750-track FMA sample plus LibriSpeech dev-clean. The hash table and lookup query are built for millions of rows, but the full `fma_small` / `fma_medium` run has not been timed yet.
 
 ## Changes from the proposal
 
 - **Vector store**: PostgreSQL + pgvector instead of "PostgreSQL / Milvus". One database holds metadata, hashes and vectors, which keeps the stack inside the 40-hour budget.
 - **Primary metric**: "accuracy" replaced by F1 and precision, with recall reported per alteration type (see docs/01).
 - **Ground truth**: synthetic vendor batches with an answer key, built from held-out data (see docs/02).
+- **Since the mid-submission**: pitch and tempo variant search added; hashing vectorised; worker warm-up so latency figures exclude the one-off compile cost; benchmark extended with −2 semitone pitch shifts and 5% tempo changes; a second, independently seeded vendor batch.
